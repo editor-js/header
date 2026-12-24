@@ -143,7 +143,7 @@ export class Header implements BlockTool<HeaderData, HeaderConfig> {
     DOMBlockToolAdapter
   >) {
     this.#adapter = adapter;
-    this.#config = config ?? ({} as HeaderConfig);
+    this.#config = config ?? {};
     this.#levels = resolveLevels(this.#config.levels);
 
     const level = this.#normalizeLevel(data?.level);
