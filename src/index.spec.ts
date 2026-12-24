@@ -10,7 +10,7 @@ const createMockAdapter = () => {
   const base = new EventTarget();
   const realAddEventListener = base.addEventListener.bind(base);
 
-  return Object.assign(base, {
+  return Object.assign(base as Omit<EventTarget, 'addEventListener'>, {
     registerTextInputKey: jest.fn(),
     registerValueKey: jest.fn(),
     setInput: jest.fn(),
@@ -50,7 +50,7 @@ describe('Header', () => {
     });
 
     it('should offer a toolbox entry for every level when config.levels is omitted', () => {
-      const { toolbox } = Header.options({} as HeaderConfig);
+      const { toolbox } = Header.options({});
       const entries = toolbox as { title: string;
         data: { level: HeadingLevel }; }[];
 
@@ -61,21 +61,21 @@ describe('Header', () => {
     });
 
     it('should restrict toolbox entries to config.levels, in the given order', () => {
-      const { toolbox } = Header.options({ levels: [3, 1] } as HeaderConfig);
+      const { toolbox } = Header.options({ levels: [3, 1] });
       const entries = toolbox as { data: { level: HeadingLevel } }[];
 
       expect(entries.map(entry => entry.data.level)).toEqual([3, 1]);
     });
 
     it('should have conversionConfig with import and export pointing to the text key', () => {
-      const { conversionConfig } = Header.options({} as HeaderConfig);
+      const { conversionConfig } = Header.options({});
 
       expect(conversionConfig).toEqual({ import: 'text',
         export: 'text' });
     });
 
     it('should have canBeSplit set to false', () => {
-      expect(Header.options({} as HeaderConfig).canBeSplit).toBe(false);
+      expect(Header.options({}).canBeSplit).toBe(false);
     });
   });
 
